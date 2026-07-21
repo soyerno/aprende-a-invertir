@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-5xl px-6 py-6 text-xs text-muted">
             Material educativo — no es asesoramiento financiero. Código en{" "}
             <a
-              href="https://github.com/soyerno/bitacora/tree/main/apps/aprende-a-invertir"
+              href="https://github.com/soyerno/aprende-a-invertir"
               target="_blank"
               rel="noopener noreferrer"
               className="underline transition-colors hover:text-accent"

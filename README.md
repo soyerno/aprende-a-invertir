@@ -33,19 +33,16 @@ pnpm typecheck  # tsc --noEmit
 
 ## Deploy en Vercel
 
-Esta app vive en `apps/aprende-a-invertir/` del repo
-[`soyerno/bitacora`](https://github.com/soyerno/bitacora). Para deployarla como
-proyecto independiente:
+1. En [vercel.com/new](https://vercel.com/new), importá este repo
+   (`soyerno/aprende-a-invertir`).
+2. Framework preset: Next.js (autodetectado). Deploy.
 
-1. En [vercel.com/new](https://vercel.com/new), importá el repo `soyerno/bitacora`.
-2. En **Root Directory**, seleccioná `apps/aprende-a-invertir`.
-3. Framework preset: Next.js (autodetectado). Deploy.
-
-Cada push a `main` que toque esta carpeta redeploya solo este proyecto.
+Cada push a `main` redeploya automáticamente.
 
 ## Origen
 
-Extraída de la sección `/inversiones` de la bitácora
-([spec](../../openspec/specs/inversiones.md) ·
-[tests](../../tests/specs/inversiones.test.js) — la lógica de
-`lib/inversiones.ts` está testeada en el repo padre).
+Extraída de la sección `/inversiones` de
+[`soyerno/bitacora`](https://github.com/soyerno/bitacora)
+([spec](https://github.com/soyerno/bitacora/blob/main/openspec/specs/inversiones.md) ·
+[tests](https://github.com/soyerno/bitacora/blob/main/tests/specs/inversiones.test.js) —
+la lógica de `lib/inversiones.ts` está testeada allá).
