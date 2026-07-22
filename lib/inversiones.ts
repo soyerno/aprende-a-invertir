@@ -333,3 +333,76 @@ export const MODULOS: Modulo[] = [
     ],
   },
 ];
+
+export interface CasoInversor {
+  id: string;
+  nombre: string;
+  bajada: string;
+  /** assetId → % (suma 100). */
+  asignacion: Record<string, number>;
+  horizonte: number;
+  pros: string[];
+  contras: string[];
+}
+
+/**
+ * Dos caminos ilustrativos a 10 años para comparar en el simulador.
+ * "Riesgo mínimo" y no "sin riesgo": no existe inversión sin riesgo —
+ * hasta el efectivo pierde contra la inflación.
+ */
+export const CASOS_10A: CasoInversor[] = [
+  {
+    id: "cauteloso",
+    nombre: "Caso A · Cauteloso (riesgo mínimo)",
+    bajada:
+      "Prioriza no ver la cartera en rojo: mayoría en money market y bonos, con una porción chica de acciones globales para no quedarse quieto.",
+    asignacion: {
+      efectivo: 30,
+      bonos: 55,
+      "acciones-int": 10,
+      "acciones-loc": 0,
+      inmuebles: 5,
+      cripto: 0,
+    },
+    horizonte: 10,
+    pros: [
+      "Volatilidad muy baja (~5%): las caídas típicas se miden en pocos puntos, no en decenas.",
+      "Flujo predecible: bonos y money market pagan renta con calendario conocido.",
+      "Liquidez alta: casi todo se puede vender en días sin malvender.",
+      "Fácil de sostener emocionalmente: pocas chances de vender en pánico.",
+    ],
+    contras: [
+      "Retorno esperado bajo (~4–5% anual): a 10 años deja mucho interés compuesto sobre la mesa.",
+      "Riesgo de inflación: si la inflación en dólares supera el rendimiento, perdés poder de compra 'sin darte cuenta'.",
+      "En 10 años el costo de oportunidad frente a una cartera de crecimiento suele ser enorme.",
+      "Sigue teniendo riesgo: los bonos pueden caer (tasas, crédito soberano) — 'riesgo mínimo' no es 'sin riesgo'.",
+    ],
+  },
+  {
+    id: "crecimiento",
+    nombre: "Caso B · Crecimiento (más riesgo)",
+    bajada:
+      "Usa el horizonte de 10 años a favor: mayoría en acciones globales diversificadas, con bonos y liquidez como amortiguador.",
+    asignacion: {
+      efectivo: 5,
+      bonos: 20,
+      "acciones-int": 45,
+      "acciones-loc": 10,
+      inmuebles: 15,
+      cripto: 5,
+    },
+    horizonte: 10,
+    pros: [
+      "Retorno esperado mayor (~7–8% anual): a 10 años el interés compuesto marca una diferencia grande.",
+      "10 años dan margen para atravesar 1–2 crisis y recuperarse: históricamente los plazos largos favorecen a la renta variable.",
+      "Diversificado por clase, geografía y moneda: ninguna crisis puntual hunde todo.",
+      "Los aportes mensuales compran más barato en las caídas (DCA a favor).",
+    ],
+    contras: [
+      "Volatilidad alta (~16%): habrá años de -20% o peor en el camino, garantizado.",
+      "Exige disciplina: el riesgo real es el pánico propio, no el mercado.",
+      "Si necesitás la plata antes de tiempo, podés vender en el peor momento.",
+      "La porción cripto (5%) puede caer 70%+ — está dimensionada para que no duela de más.",
+    ],
+  },
+];

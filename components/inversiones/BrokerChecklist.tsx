@@ -20,7 +20,11 @@ const TOTAL = BROKER_CHECKLIST.reduce((s, g) => s + g.items.length, 0);
  * Checklist interactiva para evaluar un broker antes de abrir cuenta.
  * El progreso persiste en localStorage (por dispositivo).
  */
-export default function BrokerChecklist() {
+export default function BrokerChecklist({
+  onComplete,
+}: {
+  onComplete?: () => void;
+}) {
   const [checked, setChecked] = useState<Record<string, boolean>>(leerGuardado);
 
   const marcados = Object.values(checked).filter(Boolean).length;
@@ -34,6 +38,7 @@ export default function BrokerChecklist() {
       } catch {
         /* ignore */
       }
+      if (Object.values(next).filter(Boolean).length === TOTAL) onComplete?.();
       return next;
     });
   };

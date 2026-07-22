@@ -1,16 +1,23 @@
 # Aprende a Invertir
 
-App educativa interactiva para aprender a invertir y diversificar, en 4 pasos:
+App educativa interactiva para aprender a invertir y diversificar. Un
+**recorrido guiado en 4 pasos** (un paso por pantalla, progreso persistido):
 
-1. **Conceptos** — 5 módulos: la base antes de invertir, diversificación, cómo
-   elegir y contratar un broker, mantenimiento de la cartera y errores comunes.
+1. **Conceptos** — 5 módulos con seguimiento de lectura: la base antes de
+   invertir, diversificación, cómo elegir y contratar un broker, mantenimiento
+   de la cartera y errores comunes.
 2. **Quiz de perfil de riesgo** — 5 preguntas → conservador / moderado /
-   agresivo, con asignación sugerida aplicable al simulador.
-3. **Simulador de cartera** — repartí 100% entre 6 clases de activos y mirá el
-   retorno esperado, el riesgo y la proyección compuesta hasta 40 años
-   (escenarios pesimista/esperado/optimista, tooltip, tabla accesible).
+   agresivo; el resultado arma la cartera de partida del simulador.
+3. **Simulador de cartera** — dos casos comparados a 10 años (riesgo mínimo
+   vs. crecimiento, con pros y contras) cargables como preset, más la cartera
+   propia: 6 clases de activos, retorno/riesgo ponderados y proyección
+   compuesta hasta 40 años (escenarios, tooltip, tabla accesible).
 4. **Checklist de broker** — 17 filtros en 5 grupos (regulación, costos,
    productos, operativa, impuestos), con progreso persistido en `localStorage`.
+
+El sistema de diseño (tokens, componentes y las estrategias de
+comportamiento/neuromarketing aplicadas para bajar la carga cognitiva) está
+documentado en [`DESIGN.md`](DESIGN.md).
 
 > ⚠️ Todo el contenido es educativo, con supuestos ilustrativos. No es
 > asesoramiento financiero.

@@ -1,80 +1,41 @@
-import { MODULOS } from "@/lib/inversiones";
-import PageShell from "@/components/PageShell";
-import InversionesTool from "@/components/inversiones/InversionesTool";
-import BrokerChecklist from "@/components/inversiones/BrokerChecklist";
+import Journey from "@/components/Journey";
 
 export default function HomePage() {
-  const intro = (
-    <>
-      Un recorrido en 4 pasos para arrancar a invertir con criterio: entender
-      los fundamentos, conocer tu perfil de riesgo, simular una cartera
-      diversificada y elegir un broker con checklist en mano.
-    </>
-  );
-
-  const meta = (
-    <>
-      Material educativo con supuestos ilustrativos — no es asesoramiento
-      financiero ni recomendación de compra de ningún activo o broker.
-    </>
-  );
-
   return (
-    <PageShell title="Aprender a invertir" intro={intro} meta={meta}>
-      <div className="flex flex-col gap-12">
-        <section id="aprender" className="scroll-mt-20">
-          <h2 className="mb-1 font-display text-xl font-bold text-ink">
-            Paso 1 · Los conceptos que importan
-          </h2>
-          <p className="mb-5 max-w-3xl text-sm text-muted">
-            Cinco módulos cortos, en orden. Con esto cubrís el 90% de lo que
-            necesitás saber antes de poner un peso.
-          </p>
-          <div className="flex flex-col gap-3">
-            {MODULOS.map((m) => (
-              <details
-                key={m.id}
-                className="group rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] open:pb-6"
-              >
-                <summary className="cursor-pointer list-none font-display text-base font-bold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
-                  <span className="mr-2 inline-block text-muted transition-transform group-open:rotate-90">
-                    ›
-                  </span>
-                  {m.titulo}
-                </summary>
-                <p className="mt-3 max-w-3xl text-sm text-ink-soft">{m.intro}</p>
-                <ul className="mt-3 flex max-w-3xl list-disc flex-col gap-2 pl-5 text-sm text-ink-soft">
-                  {m.puntos.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <InversionesTool />
-
-        <section id="broker" className="scroll-mt-20">
-          <h2 className="mb-1 font-display text-xl font-bold text-ink">
-            Paso 4 · Elegí tu broker con checklist
-          </h2>
-          <p className="mb-5 max-w-3xl text-sm text-muted">
-            Antes de abrir cuenta, pasá cada candidato por estos filtros:
-            regulación primero, costos después. El progreso queda guardado en
-            este dispositivo para que retomes la comparación cuando quieras.
-          </p>
-          <BrokerChecklist />
-        </section>
-
-        <p className="rounded-xl border border-dashed border-border bg-surface p-4 text-xs text-muted">
-          ⚠️ Todo el contenido de esta página es educativo. Los retornos y
-          volatilidades son supuestos ilustrativos de largo plazo y no
-          constituyen asesoramiento financiero, legal ni impositivo. Antes de
-          invertir, verificá la regulación de tu broker (CNV en Argentina,
-          SEC/FINRA en EE.UU.) y considerá consultar a un asesor matriculado.
+    <main className="mx-auto max-w-5xl px-6">
+      {/* Hero: una promesa, un CTA. Nada más compitiendo por atención. */}
+      <section className="py-16 text-center sm:py-24">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-ink">
+          Educación financiera · 15 minutos
         </p>
-      </div>
-    </PageShell>
+        <h1 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+          Aprendé a invertir <span className="text-accent">sin humo</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-base text-muted">
+          Un recorrido guiado en 4 pasos: los conceptos que importan, tu perfil
+          de riesgo, una cartera simulada a tu medida y la checklist para elegir
+          broker.
+        </p>
+        <a
+          href="#recorrido"
+          className="mt-8 inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-8 py-3 text-sm font-semibold text-white shadow-[var(--shadow-raise)] transition-all duration-150 hover:bg-accent-hover active:scale-[0.98]"
+        >
+          Empezar el recorrido
+        </a>
+        <p className="mt-6 text-xs text-muted">
+          100% educativo · Sin registro · Gratis y open source
+        </p>
+      </section>
+
+      <Journey />
+
+      <p className="mb-12 mt-4 rounded-xl border border-dashed border-border bg-surface p-4 text-xs text-muted">
+        ⚠️ Todo el contenido de esta página es educativo. Los retornos y
+        volatilidades son supuestos ilustrativos de largo plazo y no constituyen
+        asesoramiento financiero, legal ni impositivo. Antes de invertir,
+        verificá la regulación de tu broker (CNV en Argentina, SEC/FINRA en
+        EE.UU.) y considerá consultar a un asesor matriculado.
+      </p>
+    </main>
   );
 }

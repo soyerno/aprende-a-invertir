@@ -14,13 +14,16 @@ const fmt = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
 export default function SimuladorCartera({
   asignacion,
   onChange,
+  anios,
+  onAniosChange,
 }: {
   asignacion: Record<string, number>;
   onChange: (id: string, valor: number) => void;
+  anios: number;
+  onAniosChange: (anios: number) => void;
 }) {
   const [inicial, setInicial] = useState(1000);
   const [aporte, setAporte] = useState(100);
-  const [anios, setAnios] = useState(20);
 
   const total = ASSET_CLASSES.reduce((s, a) => s + (asignacion[a.id] ?? 0), 0);
   const peso = (id: string) => (total > 0 ? (asignacion[id] ?? 0) / total : 0);
@@ -71,7 +74,7 @@ export default function SimuladorCartera({
             min={1}
             max={40}
             value={anios}
-            onChange={(e) => setAnios(Number(e.target.value))}
+            onChange={(e) => onAniosChange(Number(e.target.value))}
             className="h-8 w-full accent-[var(--accent)]"
           />
         </label>

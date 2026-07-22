@@ -1,34 +1,55 @@
 @import "tailwindcss";
 
-/* MODO brand tokens — portados de assets/styles.css (source of truth visual). */
+/* ============================================================
+   Design tokens — sistema "Calma" (ver DESIGN.md)
+   Principio: verde = crecimiento/confianza, neutros cálidos,
+   una sola familia de acento. Todo semántico, nada de hex suelto
+   en componentes.
+   ============================================================ */
 :root {
+  /* Superficies */
   --bg: #fafaf7;
   --surface: #ffffff;
-  --ink: #1a1a1a;
-  --ink-soft: #2a2a2a;
-  --muted: #6b6b6b;
-  --border: #e2e2dc;
-  --border-soft: #efefe9;
+  --surface-2: #f3f4ef;
+  /* Tinta (neutros con leve tinte verde: más cálidos que el gris puro) */
+  --ink: #17201b;
+  --ink-soft: #2d362f;
+  --muted: #68716a;
+  /* Bordes */
+  --border: #e3e5dd;
+  --border-soft: #eff0ea;
+  /* Acento — verde crecimiento */
   --accent: #008859;
-  --accent-ink: #00471b;
+  --accent-hover: #00744c;
+  --accent-ink: #00472b;
   --accent-light: #e6f4ee;
-  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.08);
+  /* Elevación */
+  --shadow-card: 0 1px 2px rgba(23, 32, 27, 0.05), 0 4px 16px rgba(23, 32, 27, 0.05);
+  --shadow-raise: 0 2px 4px rgba(23, 32, 27, 0.08), 0 10px 28px rgba(23, 32, 27, 0.1);
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-base: 250ms;
 }
 
 :root[data-theme="dark"] {
   --bg: #0e1411;
   --surface: #131b17;
+  --surface-2: #182219;
   --ink: #f2f4f1;
   --ink-soft: #dde0dc;
   --muted: #92978f;
   --border: #232c26;
   --border-soft: #1b231e;
   --accent: #2dd68b;
+  --accent-hover: #4be0a0;
   --accent-ink: #dcf5e7;
   --accent-light: #14271e;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-raise: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
-/* Paleta de data-viz (/inversiones) — 6 slots categóricos validados
+/* Paleta de data-viz — 6 slots categóricos validados
    (CVD adyacente ΔE ≥ 8, floor normal ≥ 15) contra --surface claro/oscuro. */
 :root {
   --viz-1: #2a78d6;
@@ -54,11 +75,13 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
   --color-accent-light: var(--accent-light);
   --font-display: var(--font-quicksand), sans-serif;
@@ -69,4 +92,36 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-red-hat), system-ui, sans-serif;
+}
+
+/* Foco visible consistente (teclado) en toda la app */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Aparición suave del contenido de cada paso (divulgación progresiva) */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-in {
+  animation: step-in var(--t-base) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
