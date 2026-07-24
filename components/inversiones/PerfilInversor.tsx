@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   QUIZ,
   perfilPorScore,
@@ -12,32 +11,32 @@ import Pill from "@/components/Pill";
 /**
  * Quiz de perfil de riesgo: 5 preguntas → conservador / moderado / agresivo,
  * con asignación sugerida aplicable al simulador vía `onAplicar`.
+ *
+ * `respuestas`/`onResponder` viven en `Journey` (no acá): esta sección se
+ * remonta en cada cambio de paso (`key={paso}` en Journey.tsx), así que un
+ * estado local se perdía con solo ir y volver un paso en el Stepper.
  */
 export default function PerfilInversor({
+  respuestas,
+  onResponder,
   onAplicar,
 }: {
+  respuestas: (number | null)[];
+  onResponder: (pregunta: number, puntos: number) => void;
   onAplicar: (asignacion: Record<string, number>, perfil: PerfilRiesgo) => void;
 }) {
-  const [respuestas, setRespuestas] = useState<(number | null)[]>(
-    QUIZ.map(() => null),
-  );
-
   const completas = respuestas.every((r) => r !== null);
   const score = respuestas.reduce<number>((acc, r) => acc + (r ?? 0), 0);
   const perfil = completas ? perfilPorScore(score) : null;
-
-  const responder = (pregunta: number, puntos: number) => {
-    setRespuestas((prev) => prev.map((r, i) => (i === pregunta ? puntos : r)));
-  };
 
   return (
     <div className="flex flex-col gap-6">
       <ol className="flex flex-col gap-5">
         {QUIZ.map((q, qi) => (
           <li key={q.pregunta}>
-            <p className="mb-2 text-sm font-semibold text-ink">
+            <h3 className="mb-2 text-sm font-semibold text-ink">
               {qi + 1}. {q.pregunta}
-            </p>
+            </h3>
             <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
               {q.opciones.map((op) => {
                 const activa = respuestas[qi] === op.puntos;
@@ -45,7 +44,7 @@ export default function PerfilInversor({
                   <button
                     key={op.texto}
                     type="button"
-                    onClick={() => responder(qi, op.puntos)}
+                    onClick={() => onResponder(qi, op.puntos)}
                     aria-pressed={activa}
                     className={`rounded-lg border px-3 py-1.5 text-left text-sm transition-colors ${
                       activa

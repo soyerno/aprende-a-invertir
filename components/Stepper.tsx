@@ -33,6 +33,7 @@ export default function Stepper({
                 type="button"
                 onClick={() => onSelect(i)}
                 aria-current={isCurrent ? "step" : undefined}
+                aria-label={s.label}
                 className={`flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg px-1 py-1.5 transition-colors duration-150 sm:justify-start sm:px-2 ${
                   isCurrent ? "bg-accent-light" : "hover:bg-surface-2"
                 }`}

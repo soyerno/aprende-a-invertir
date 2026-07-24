@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   PERFILES,
+  QUIZ,
   type CasoInversor,
   type PerfilRiesgo,
 } from "@/lib/inversiones";
@@ -43,6 +44,16 @@ export default function Journey() {
   });
   const [anios, setAnios] = useState(20);
   const [perfil, setPerfil] = useState<PerfilRiesgo | null>(null);
+  // Lifted above `<section key={paso}>` (like `asignacion`/`anios`): the quiz
+  // step remounts on every step change, so state kept inside PerfilInversor
+  // itself was wiped by a simple back-and-forth in the Stepper.
+  const [respuestas, setRespuestas] = useState<(number | null)[]>(
+    QUIZ.map(() => null),
+  );
+  // True once the allocation came from an explicit choice (quiz result or a
+  // preset case). Before that, the simulator is quietly showing a moderado
+  // default with no indication it wasn't derived from anything the user did.
+  const [personalizado, setPersonalizado] = useState(false);
 
   // Restaurar progreso post-hidratación (el SSR siempre pinta el paso 1).
   useEffect(() => {
@@ -79,15 +90,25 @@ export default function Journey() {
     persistir({ ...prog, leidos: [...prog.leidos, id] });
   };
 
+  const responder = (pregunta: number, puntos: number) => {
+    setRespuestas((prev) => prev.map((r, i) => (i === pregunta ? puntos : r)));
+  };
+
   const aplicarPerfil = (nueva: Record<string, number>, p: PerfilRiesgo) => {
     setAsignacion(nueva);
     setPerfil(p);
+    setPersonalizado(true);
     avanzar();
   };
 
   const aplicarCaso = (caso: CasoInversor) => {
     setAsignacion({ ...caso.asignacion });
     setAnios(caso.horizonte);
+    // La cartera ya no viene del quiz — sin esto el heading de abajo seguía
+    // diciendo "partiste del perfil agresivo" sobre una asignación que en
+    // realidad es la del caso, no la del perfil.
+    setPerfil(null);
+    setPersonalizado(true);
     document.getElementById("simulador")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -122,7 +143,10 @@ export default function Journey() {
   const todoListo = prog.done.every(Boolean);
 
   return (
-    <div id="recorrido" className="scroll-mt-16">
+    // scroll-mt clears the sticky header (h-[57px]) + sticky stepper nav
+    // (~89px tall) — the old scroll-mt-16 (64px) left the target heading
+    // scrolled to underneath both, confirmed live at both viewport sizes.
+    <div id="recorrido" className="scroll-mt-[150px]">
       <Stepper steps={STEPS} current={paso} completed={prog.done} onSelect={irA} />
 
       <section key={paso} className="step-in mx-auto max-w-5xl py-10">
@@ -135,7 +159,11 @@ export default function Journey() {
 
         {paso === 1 && (
           <div className="rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-            <PerfilInversor onAplicar={aplicarPerfil} />
+            <PerfilInversor
+              respuestas={respuestas}
+              onResponder={responder}
+              onAplicar={aplicarPerfil}
+            />
           </div>
         )}
 
@@ -154,7 +182,7 @@ export default function Journey() {
               </p>
               <CasosInversor onAplicar={aplicarCaso} />
             </div>
-            <div id="simulador" className="scroll-mt-24">
+            <div id="simulador" className="scroll-mt-[150px]">
               <h3 className="mb-1 font-display text-base font-bold text-ink">
                 Tu cartera
                 {perfil && (
@@ -163,6 +191,12 @@ export default function Journey() {
                   </span>
                 )}
               </h3>
+              {!personalizado && (
+                <p className="mb-3 text-xs text-muted">
+                  Partiendo de una asignación moderada de referencia — todavía
+                  no hiciste el quiz ni cargaste un caso.
+                </p>
+              )}
               <div className="mt-3 rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
                 <SimuladorCartera
                   asignacion={asignacion}
