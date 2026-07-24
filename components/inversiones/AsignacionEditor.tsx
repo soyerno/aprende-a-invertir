@@ -50,8 +50,16 @@ export default function AsignacionEditor({
         {ASSET_CLASSES.map((a) => {
           const valor = asignacion[a.id] ?? 0;
           return (
-            <li key={a.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
-              <span className="flex w-44 items-center gap-2 sm:w-56">
+            // Stacked at mobile, grid from sm: up. The old fixed-width label
+            // (w-44/w-56) plus the value column left the slider only ~37px
+            // wide to drag at 375px — confirmed live. sm:contents lets the
+            // slider+value row join the parent grid at sm: without an extra
+            // wrapper breaking the column alignment.
+            <li
+              key={a.id}
+              className="flex flex-col gap-1.5 sm:grid sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-3"
+            >
+              <span className="flex items-center gap-2 sm:w-56 sm:shrink-0">
                 <span
                   aria-hidden
                   className="h-3 w-3 shrink-0 rounded-sm"
@@ -64,19 +72,21 @@ export default function AsignacionEditor({
                   {a.nombre}
                 </span>
               </span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                value={valor}
-                onChange={(e) => onChange(a.id, Number(e.target.value))}
-                aria-label={`Porcentaje en ${a.nombre}`}
-                className="w-full accent-[var(--accent)]"
-              />
-              <span className="w-12 text-right font-mono text-sm tabular-nums text-ink">
-                {valor}%
-              </span>
+              <div className="flex items-center gap-3 sm:contents">
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={valor}
+                  onChange={(e) => onChange(a.id, Number(e.target.value))}
+                  aria-label={`Porcentaje en ${a.nombre}`}
+                  className="w-full accent-[var(--accent)]"
+                />
+                <span className="w-12 text-right font-mono text-sm tabular-nums text-ink">
+                  {valor}%
+                </span>
+              </div>
             </li>
           );
         })}

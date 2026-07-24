@@ -40,30 +40,35 @@ export default function Modulos({
               isOpen ? "border-accent/40" : "border-border"
             }`}
           >
-            <button
-              type="button"
-              onClick={() => toggle(m.id)}
-              aria-expanded={isOpen}
-              className="flex min-h-11 w-full items-center gap-3 p-5 text-left"
-            >
-              <span
-                aria-hidden
-                className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                  isLeido ? "bg-accent text-white" : "border border-border text-muted"
-                }`}
+            {/* h3 wraps the button (standard accessible-accordion pattern):
+                a heading can't legally sit inside a <button> (phrasing
+                content only), but the button can sit inside a heading. */}
+            <h3>
+              <button
+                type="button"
+                onClick={() => toggle(m.id)}
+                aria-expanded={isOpen}
+                className="flex min-h-11 w-full items-center gap-3 p-5 text-left"
               >
-                {isLeido ? "✓" : MODULOS.indexOf(m) + 1}
-              </span>
-              <span className="flex-1 font-display text-base font-bold text-ink">
-                {m.titulo.replace(/^\d+ · /, "")}
-              </span>
-              <span
-                aria-hidden
-                className={`text-muted transition-transform duration-150 ${isOpen ? "rotate-90" : ""}`}
-              >
-                ›
-              </span>
-            </button>
+                <span
+                  aria-hidden
+                  className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
+                    isLeido ? "bg-accent text-white" : "border border-border text-muted"
+                  }`}
+                >
+                  {isLeido ? "✓" : MODULOS.indexOf(m) + 1}
+                </span>
+                <span className="flex-1 font-display text-base font-bold text-ink">
+                  {m.titulo.replace(/^\d+ · /, "")}
+                </span>
+                <span
+                  aria-hidden
+                  className={`text-muted transition-transform duration-150 ${isOpen ? "rotate-90" : ""}`}
+                >
+                  ›
+                </span>
+              </button>
+            </h3>
             {isOpen && (
               <div className="step-in px-5 pb-6 pl-14">
                 <p className="max-w-2xl text-sm text-ink-soft">{m.intro}</p>
